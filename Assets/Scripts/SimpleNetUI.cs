@@ -9,7 +9,6 @@ public class SimpleNetUI : MonoBehaviour
     [SerializeField] private Button hostButton;
     [SerializeField] private Button clientButton;
     [SerializeField] private TMP_Text statusText;
-
     [Header("Limitación")]
     [SerializeField, Min(1)] private int maxPlayersTotal = 5;
 
@@ -22,8 +21,8 @@ public class SimpleNetUI : MonoBehaviour
 
         if (hostButton != null) hostButton.onClick.AddListener(StartHost);
         if (clientButton != null) clientButton.onClick.AddListener(StartClient);
-
         UpdateStatus("Sin iniciar");
+        
     }
 
     private void OnDestroy()

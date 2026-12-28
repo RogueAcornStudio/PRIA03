@@ -51,8 +51,10 @@ public class PlayerSpawnAndAttack : NetworkBehaviour
     // Callback del Input System (PlayerInput). El nombre debe coincidir con la acción configurada.
     public void OnAttack(InputValue value)
     {
+        Debug.Log($"OnAttack: IsOwner = {IsOwner}");
         // Solo el owner puede solicitar el ataque desde su cliente.
-        if (!IsOwner) return;
+        if (!IsSpawned || !IsOwner) return;
+        if (!value.isPressed) return;
 
         // El cliente solicita; el servidor aplica y valida.
         AttackRpc(damage);
@@ -62,6 +64,7 @@ public class PlayerSpawnAndAttack : NetworkBehaviour
     [Rpc(SendTo.Server)]
     private void AttackRpc(int amount)
     {
+        Debug.Log($"AttackRpc: IsServer = {IsServer}");
         if (!IsServer) return;
 
         // CORREGIDO CON IA: AÑADIDO --> <SimpleNetUI> (es el script del Canvas)

@@ -13,6 +13,9 @@ public class PlayerMovement : NetworkBehaviour
     private Vector2 moveInput;
     private PlayerInput playerInput;
 
+    
+    // Corregido con IA: Sobra este codigo
+    /*
     private void Awake()
     {
         playerInput = GetComponent<PlayerInput>();
@@ -23,8 +26,7 @@ public class PlayerMovement : NetworkBehaviour
         // Solo el owner usa input
         if (!IsOwner)
             playerInput.enabled = false;
-    }
-
+    }*/
     // New Input System: Action "Move" (Vector2)
     public void OnMove(InputValue value)
     {
@@ -34,6 +36,14 @@ public class PlayerMovement : NetworkBehaviour
     private void Update()
     {
         if (!IsOwner) return;
+
+        /* Vector3 dir = new Vector3(moveInput.x, 0f, moveInput.y);
+
+         if (dir.sqrMagnitude > 0.01f)
+         {
+             transform.position += dir * (speed * Time.deltaTime);
+         }*/
+        // El cliente NO mueve
         SendMoveRpc(moveInput);
     }
     
@@ -43,7 +53,7 @@ public class PlayerMovement : NetworkBehaviour
         // El servidor mueve realmente
         Vector3 dir = new Vector3(input.x, 0f, input.y);
 
-        if (dir.sqrMagnitude > 0.01f)
+        if (dir.sqrMagnitude > 0.05f)
         {
             transform.position += dir * (speed * Time.deltaTime);
         }

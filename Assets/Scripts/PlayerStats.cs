@@ -39,6 +39,7 @@ public class PlayerStats : NetworkBehaviour
         // se puede buscar por nombre o asignar explícitamente en Inspector.
         
         // CORREGIDO CON IA: AÑADIDO --> <TMP_Text> <-- Esto es el tipo de Campo del CANVAS
+        
         healthText = GetComponentInChildren<TMP_Text>();
     }
 
@@ -108,5 +109,12 @@ public class PlayerStats : NetworkBehaviour
         // No hay lógica de red aquí, solo presentación.
         if (healthText != null)
             healthText.text = value.ToString();
+    }
+    
+    public void TakeDamage(int damage)
+    {
+        if (!IsServer) return;
+
+        ServerSetHealth(health.Value - damage);
     }
 }
